@@ -14,7 +14,7 @@ class Concept(Base):
     title = Column(String, nullable=False)
     frontmatter = Column(JSONB, nullable=False)  # stores key-value pairs/metadata
     body_markdown = Column(Text, nullable=False)
-    embedding = Column(ARRAY(Float), nullable=True)  # sentence-transformers embedding
+    embedding = Column(ARRAY(Float), nullable=True)  # semantic embedding vector
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     user = relationship("User", back_populates="concepts")

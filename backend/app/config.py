@@ -8,8 +8,8 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     
     # Environment Variables
-    DATABASE_URL: str = Field(default="postgresql://postgres:postgres@localhost:5432/debrief")
-    JWT_SECRET: str = Field(default="debrief_super_secret_jwt_signing_key_change_me_in_production")
+    DATABASE_URL: str = Field(...)
+    JWT_SECRET: str = Field(...)
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     FRONTEND_URL: str = Field(default="http://localhost:3000")
     
     # Embedding model settings
-    EMBEDDING_MODEL_NAME: str = "all-MiniLM-L6-v2"
+    EMBEDDING_MODEL_NAME: str = "nomic-embed-text-v1_5"
     SIMILARITY_THRESHOLD: float = 0.82
 
     model_config = SettingsConfigDict(

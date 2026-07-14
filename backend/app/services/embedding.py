@@ -1,34 +1,33 @@
 import logging
-from sentence_transformers import SentenceTransformer
 from typing import List
+from app.config import settings
+from app.services.groq import groq_service
 
 logger = logging.getLogger("debrief.embedding")
 
 class EmbeddingService:
-    _model = None
-
-    @classmethod
-    def get_model(cls) -> SentenceTransformer:
-        """Lazy load the sentence transformer model to save memory during startup."""
-        if cls._model is None:
-            logger.info("Loading sentence-transformers/all-MiniLM-L6-v2...")
-            cls._model = SentenceTransformer('all-MiniLM-L6-v2')
-            logger.info("Sentence-transformers model loaded successfully.")
-        return cls._model
-
     @classmethod
     def get_embedding(cls, text: str) -> List[float]:
         """
-        Generates a 384-dimensional vector for the given text using all-MiniLM-L6-v2.
+        Generates a semantic embedding vector from the Groq embeddings API.
         """
+        if not settings.GROQ_API_KEY:
+            logger.error("GROQ_API_KEY is not configured; cannot generate embeddings.")
+            raise RuntimeError("GROQ_API_KEY is required for embedding generation.")
+
         try:
-            model = cls.get_model()
-            embeddings = model.encode([text])
-            vector = embeddings[0].tolist()
-            return vector
+            client = groq_service.get_client()
+            response = client.embeddings.create(
+                input=text,
+                model=settings.EMBEDDING_MODEL_NAME,
+                encoding_format="float"
+            )
+            embedding = response.data[0].embedding
+            if embedding is None:
+                raise ValueError("Groq embeddings response did not include a vector.")
+            return list(embedding)
         except Exception as e:
-            logger.error(f"Error generating embedding: {e}")
-            # Fallback to an empty vector or raise the exception in production
+            logger.error(f"Error generating embedding with Groq: {e}")
             raise e
 
 embedding_service = EmbeddingService()
