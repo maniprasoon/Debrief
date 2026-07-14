@@ -2,6 +2,11 @@ import React, { createContext, useContext, useState, useEffect, useRef } from 'r
 import { Interview, Concept, BillingPlan, UserProfile, AppSettings } from '../types';
 import { initialInterviews, initialConcepts, defaultProfile } from '../data';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
+const apiFetch = (path: string, init: RequestInit = {}) =>
+  fetch(`${API_BASE}${path}`, { ...init, credentials: 'include' });
+
 export type PageType =
   | 'landing'
   | 'login'
@@ -143,11 +148,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     extractedTitle: '',
   });
 
-  const fetchWithTimeout = async (input: RequestInfo, init?: RequestInit, timeout = 2500) => {
+  const fetchWithTimeout = async (input: string, init?: RequestInit, timeout = 2500) => {
     const controller = new AbortController();
     const id = window.setTimeout(() => controller.abort(), timeout);
     try {
-      const response = await fetch(input, { ...init, signal: controller.signal });
+      const response = await apiFetch(input, { ...init, signal: controller.signal });
       return response;
     } finally {
       window.clearTimeout(id);
@@ -213,7 +218,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const refreshInterviews = async () => {
     try {
-      const res = await fetch('/api/interviews');
+      const res = await apiFetch('/api/interviews');
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) setInterviews(data);
@@ -273,7 +278,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Upgrades plan to Pro
   const upgradeToPro = async () => {
     try {
-      const res = await fetch('/api/billing/upgrade', {
+      const res = await apiFetch('/api/billing/upgrade', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ plan: 'pro' })
@@ -281,7 +286,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (res.ok) {
         setIsProUser(true);
         // Refresh session me to get updated plan in user profile
-        const resMe = await fetch('/api/auth/me');
+        const resMe = await apiFetch('/api/auth/me');
         if (resMe.ok) {
           const dataMe = await resMe.json();
           setUserProfile(dataMe);
@@ -305,7 +310,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Delete an interview
   const deleteInterview = async (id: string) => {
     try {
-      await fetch(`/api/interviews/${id}`, { method: 'DELETE' });
+      await apiFetch(`/api/interviews/${id}`, { method: 'DELETE' });
       setInterviews((prev) => prev.filter((item) => item.id !== id));
 
       // Update local concepts state to remove quotes belonging to the deleted interview
@@ -337,7 +342,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const updateProfile = async (profile: Partial<UserProfile>) => {
     try {
-      const res = await fetch('/api/auth/update', {
+      const res = await apiFetch('/api/auth/update', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(profile)
@@ -445,7 +450,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     try {
-      const response = await fetch('/api/interviews', {
+const response = await apiFetch('/api/interviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(apiPayload)
@@ -475,7 +480,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       setInterviews((currentInts) => [newInterview, ...currentInts]);
 
-      const conceptsRes = await fetch('/api/concepts');
+      const conceptsRes = await apiFetch('/api/concepts');
       if (conceptsRes.ok) {
         const freshConcepts = await conceptsRes.json();
         setConcepts(freshConcepts);
@@ -502,7 +507,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const loginUser = async (email: string, password: string): Promise<boolean> => {
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -513,7 +518,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setUserProfile(data);
         setIsLoggedIn(true);
         // Refresh billing
-        const resBill = await fetch('/api/billing/status');
+        const resBill = await apiFetch('/api/billing/status');
         if (resBill.ok) {
           const dataBill = await resBill.json();
           setIsProUser(dataBill.plan === 'pro');
@@ -534,7 +539,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const signupUser = async (name: string, email: string, password: string): Promise<boolean> => {
     try {
-      const res = await fetch('/api/auth/signup', {
+      const res = await apiFetch('/api/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password })
@@ -561,7 +566,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const logoutUser = async () => {
     try {
-      await fetch('/api/auth/logout', { method: 'POST' });
+      await apiFetch('/api/auth/logout', { method: 'POST' });
       setIsLoggedIn(false);
       setUserProfile(defaultProfile);
       showToast('Successfully logged out of active node.', 'info');
@@ -573,7 +578,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const initiateCheckout = async (): Promise<string> => {
     try {
-      const res = await fetch('/api/billing/checkout', { method: 'POST' });
+      const res = await apiFetch('/api/billing/checkout', { method: 'POST' });
       if (res.ok) {
         const data = await res.json();
         return data.checkout_url || '/payment-checkout';
@@ -586,7 +591,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const resetToDefault = async () => {
     try {
-      await fetch('/api/seed', {
+      await apiFetch('/api/seed', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ interviews: initialInterviews, concepts: initialConcepts, force: true })

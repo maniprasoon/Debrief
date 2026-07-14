@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { UploadCloud, Sparkles, FileText, Clipboard, ArrowRight, X, Layers } from 'lucide-react';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export const UploadPortal: React.FC = () => {
   const { triggerUpload, processingState, simulateProcessingStep, cancelUpload, showToast } = useApp();
   const [dragActive, setDragActive] = useState(false);
@@ -62,9 +64,10 @@ export const UploadPortal: React.FC = () => {
       try {
         const formData = new FormData();
         formData.append('file', file);
-        const res = await fetch('/api/interviews/upload', {
+        const res = await fetch(`${API_BASE}/api/interviews/upload`, {
           method: 'POST',
-          body: formData
+          body: formData,
+          credentials: 'include'
         });
         if (res.ok) {
           const data = await res.json();

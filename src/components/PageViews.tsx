@@ -1994,7 +1994,7 @@ export const BillingView: React.FC = () => {
   const handleCancelSubscription = async () => {
     setCanceling(true);
     try {
-      const res = await fetch('/api/billing/cancel', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/api/billing/cancel`, { method: 'POST', credentials: 'include' });
       if (res.ok) {
         showToast('Subscription cancelled. Reverting to Sandbox.', 'success');
         // small delay to let toast show then reload to refresh session state
