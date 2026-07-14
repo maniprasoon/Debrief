@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-bg-darker: #02040a;
+  --color-bg-deep: #040611;
+  --color-bg-card: rgba(10, 15, 30, 0.7);
+  --color-glow-blue: #4f8dff;
+  --color-glow-purple: #7f5cff;
+  --color-glow-cyan: #5de0ff;
+  --color-border-glass: rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Base Styles for Debrief */
+body {
+  background-color: var(--color-bg-deep);
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(4, 6, 17, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-panel-heavy {
+  background: rgba(4, 7, 16, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #ffffff;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-glow-blue);
+  box-shadow: 0 0 15px rgba(79, 141, 255, 0.25);
+  outline: none;
+}
+
+/* Glowing text and objects */
+.text-glow-blue {
+  text-shadow: 0 0 15px rgba(79, 141, 255, 0.6);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 15px rgba(93, 224, 255, 0.6);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 15px rgba(127, 92, 255, 0.6);
+}
+
+.glow-overlay-blue {
+  background: radial-gradient(circle, rgba(79, 141, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.glow-overlay-purple {
+  background: radial-gradient(circle, rgba(127, 92, 255, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+/* Animations & Transitions */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+.pulse-subtle {
+  animation: pulse-subtle 4s infinite ease-in-out;
+}
+
+/* Hide scrollbar default, style elegant custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 6, 17, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Custom CSS utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+

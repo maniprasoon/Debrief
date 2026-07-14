@@ -1,0 +1,6 @@
+{
+  "name": "Debrief",
+  "description": "An AI-powered research synthesis platform for solo founders, PMs, and designers. Instead of just telling you what was said, Debrief discovers what you are hearing again and maps it into an interactive Knowledge Graph.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

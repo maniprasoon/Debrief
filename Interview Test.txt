@@ -1,0 +1,191 @@
+Interview Title:
+Customer Discovery Interview #01 – Onboarding Experience
+
+Interview Date:
+July 13, 2026
+
+Interview Type:
+Remote Video Call
+
+Duration:
+42 Minutes
+
+Participant:
+Sarah Chen
+Product Manager
+Mid-sized SaaS Company (Approx. 120 Employees)
+
+Interviewer:
+Alex (Debrief Research)
+
+------------------------------------------------------------
+BEGIN TRANSCRIPT
+------------------------------------------------------------
+
+Interviewer:
+Thanks for taking the time today. To begin, could you tell me a little about your role and what your typical work looks like?
+
+Sarah:
+Sure. I'm a Product Manager at a B2B SaaS company. I mainly work on customer onboarding, activation, and feature adoption. My week is usually split between talking to customers, working with engineering, reviewing analytics, and prioritizing improvements.
+
+Interviewer:
+How often do you speak with customers directly?
+
+Sarah:
+Usually five to eight interviews every month. Sometimes more if we're launching something new.
+
+Interviewer:
+Can you walk me through what happens after one of those interviews?
+
+Sarah:
+Honestly... that's probably the most frustrating part. I record the meeting using Zoom, then I get the transcript from Otter AI. After that everything becomes manual.
+
+Interviewer:
+What do you mean by manual?
+
+Sarah:
+I read through the transcript, highlight important things, copy sections into Notion, and then try to summarize everything. If I interviewed five people about onboarding, I have to remember which person mentioned what.
+
+Interviewer:
+What challenges do you experience during that process?
+
+Sarah:
+It's difficult to know whether something I'm reading is actually new or if I've already heard the exact same complaint three weeks ago. Sometimes customers describe the same issue using completely different wording.
+
+Interviewer:
+Could you give an example?
+
+Sarah:
+Sure. One customer might say "I couldn't figure out how to invite my team." Another says "Adding coworkers wasn't obvious." Another says "Collaboration setup confused me." They're all talking about the same onboarding issue, but because the wording changes, I don't immediately connect them.
+
+Interviewer:
+How do you currently organize those findings?
+
+Sarah:
+Mostly with Notion pages. I also have spreadsheets where I list interview links and notes. But it's honestly becoming a mess.
+
+Interviewer:
+Why is that?
+
+Sarah:
+Because everything depends on me remembering connections. There isn't anything automatically telling me "Hey, you've heard this before."
+
+Interviewer:
+Does your team use research tools like Dovetail?
+
+Sarah:
+We've tried it.
+
+Interviewer:
+How was your experience?
+
+Sarah:
+It's powerful, but honestly it's too much work for our team.
+
+Interviewer:
+Can you explain?
+
+Sarah:
+You have to create tags, organize themes, build taxonomies, decide naming conventions... it's almost like managing another product. For a dedicated research team maybe that's fine, but I'm just one PM trying to improve onboarding.
+
+Interviewer:
+So what happens instead?
+
+Sarah:
+Most interviews never get fully synthesized. I read them once, write a summary, and move on. I know valuable insights are getting lost.
+
+Interviewer:
+What's the biggest consequence of that?
+
+Sarah:
+We sometimes prioritize the wrong things because we're relying on memory instead of actual evidence.
+
+Interviewer:
+Can you remember a recent example?
+
+Sarah:
+Yes. We spent nearly two months redesigning our dashboard because we thought customers found it confusing.
+
+Later we realized onboarding was actually the biggest pain point. Multiple customers had mentioned it, but nobody connected those interviews together.
+
+Interviewer:
+Interesting.
+
+If there was one thing software could automatically do for you, what would it be?
+
+Sarah:
+I want something that tells me...
+
+"This customer just mentioned the same onboarding problem that three previous customers mentioned."
+
+I don't want to manually tag anything.
+
+I don't want to organize folders.
+
+I don't want to build taxonomies.
+
+I just want the software to recognize patterns automatically.
+
+Interviewer:
+Would supporting quotes be useful?
+
+Sarah:
+Absolutely.
+
+If I present something to leadership, I don't just want a summary.
+
+I want evidence.
+
+I want to click on a theme and immediately see every customer quote related to that problem.
+
+Interviewer:
+Would that change how you make product decisions?
+
+Sarah:
+Definitely.
+
+Instead of saying "I think customers struggle with onboarding," I could say "Six out of eight customers mentioned onboarding confusion," and immediately show the supporting quotes.
+
+That would make stakeholder conversations much easier.
+
+Interviewer:
+Would you pay for software like that?
+
+Sarah:
+Personally yes.
+
+Especially if it's simple.
+
+I don't want another enterprise platform with dozens of settings.
+
+I just want to upload a transcript and let AI organize everything automatically.
+
+Interviewer:
+How much time do you think that would save every week?
+
+Sarah:
+Probably four to six hours.
+
+Honestly maybe even more during research-heavy months.
+
+Interviewer:
+Anything else you'd like to add?
+
+Sarah:
+Only that research shouldn't require becoming a researcher.
+
+I think most product managers already have enough work.
+
+If software could automatically connect recurring customer problems without requiring manual tagging, I'd use it every week.
+
+Interviewer:
+That's everything from my side.
+
+Thanks so much for your time today.
+
+Sarah:
+Happy to help.
+
+------------------------------------------------------------
+END TRANSCRIPT
+------------------------------------------------------------
